@@ -3,7 +3,7 @@
 (async () => {
   const get = async (path, key) => {
     try { const c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.at < 3e5) return c.data; } catch {}
-    const r = await fetch('https://api.github.com/users/fugaiii' + path); if (!r.ok) throw 0; const data = await r.json();
+    const r = await fetch('https://api.github.com/users/krumvy' + path); if (!r.ok) throw 0; const data = await r.json();
     try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch {}
     return data;
   };

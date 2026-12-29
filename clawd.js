@@ -1,5 +1,5 @@
 'use strict';
-/* Clawd, taken from https://github.com/fugaiii/clawd-endless-adventure (js/core.js, clawd.js, acts.js, moves.js).
+/* Clawd, taken from https://github.com/krumvy/clawd-endless-adventure (js/core.js, clawd.js, acts.js, moves.js).
    His drawing code is a port of https://github.com/khiqwq/clawd-400, credits and licences are in CREDITS.txt.
    Nothing on his face but two eyes, whole-pixel motion, and he moves into a pose and out of it again. */
 const Clawd = (() => {

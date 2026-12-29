@@ -2,7 +2,7 @@
   "social": [
     {
       "name": "GitHub",
-      "url": "https://github.com/fugaiii"
+      "url": "https://github.com/krumvy"
     },
     {
       "name": "Discord",
@@ -18,21 +18,21 @@
           "repo": "petaltime",
           "title": "Petaltime",
           "text": "Private screen time for Windows and Linux",
-          "url": "https://fugaiii.github.io/petaltime/"
+          "url": "https://krumvy.github.io/petaltime/"
         },
         {
           "id": 1508393352,
           "repo": "clawd-endless-adventure",
           "title": "Endless adventure",
           "text": "Clawd walks along a road that never ends",
-          "url": "https://fugaiii.github.io/clawd-endless-adventure/"
+          "url": "https://krumvy.github.io/clawd-endless-adventure/"
         },
         {
           "id": 1493846870,
           "repo": "whistletune",
           "title": "Whistletune",
           "text": "Your Apple Music song on Discord, for Linux",
-          "url": "https://github.com/fugaiii/whistletune"
+          "url": "https://github.com/krumvy/whistletune"
         }
       ]
     },
@@ -44,28 +44,28 @@
           "repo": "claude-snep-theme",
           "title": "Snep theme",
           "text": "A sleepy pixel snow leopard for the Claude app",
-          "url": "https://github.com/fugaiii/claude-snep-theme"
+          "url": "https://github.com/krumvy/claude-snep-theme"
         },
         {
           "id": 1505901375,
           "repo": "claude-mei-mei-theme",
           "title": "MeiMei theme",
           "text": "A snowy mountain night for Claude Code",
-          "url": "https://github.com/fugaiii/claude-mei-mei-theme"
+          "url": "https://github.com/krumvy/claude-mei-mei-theme"
         },
         {
           "id": 1506386579,
           "repo": "claude-plushie",
           "title": "Plushie",
           "text": "A plush Clawd for your terminal, based on xyc's plushie (remake for Konsole)",
-          "url": "https://github.com/fugaiii/claude-plushie"
+          "url": "https://github.com/krumvy/claude-plushie"
         },
         {
           "id": 1505807368,
           "repo": "claude-look-switcher",
           "title": "claude-look-switcher",
           "text": "Switch between your Claude Code themes with /looks, in the desktop app and the terminal",
-          "url": "https://github.com/fugaiii/claude-look-switcher"
+          "url": "https://github.com/krumvy/claude-look-switcher"
         }
       ]
     }

@@ -1,6 +1,6 @@
-Credits for fugaiii's page
+Credits for krumvy's page
 
-Clawd: clawd.js comes from https://github.com/fugaiii/clawd-endless-adventure, whose drawing code is a port of https://github.com/khiqwq/clawd-400
+Clawd: clawd.js comes from https://github.com/krumvy/clawd-endless-adventure, whose drawing code is a port of https://github.com/khiqwq/clawd-400
   Art and style: "Clawd 400 by 风花叶", CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed: new poses and animations.
   Code: MIT, notice below.
 Clawd, Claude and Claude Code belong to Anthropic. This is unofficial fan art.
