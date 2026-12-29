@@ -17,11 +17,11 @@
 <meta name="theme-color" content="#0f1b28">
 <style>
   @font-face { font-family: "DM Mono"; font-display: block; src: url(dm-mono.woff2) format("woff2"); }   /* SIL Open Font License: OFL-DMMono.txt */
-  :root { color-scheme: dark; --night: #0f1b28; --ink: #eef0ea; --ink-2: #a9b8c0; --moon: #f4e2b8; }
+  :root { color-scheme: dark; --night: #0f1b28; --ink: #eef0ea; --ink-2: #a9b8c0; --moon: #f4e2b8; --side: clamp(1.25rem, 6vw, 7rem); }
   * { box-sizing: border-box; margin: 0; }
   [hidden] { display: none !important; }
   body { font: 400 1rem/1.5 "DM Mono", ui-monospace, monospace; color: var(--ink); background: var(--night); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; position: relative; overflow-x: hidden; }
-  main { position: relative; z-index: 1; padding: clamp(2rem, 6vh, 4rem) clamp(1.25rem, 6vw, 7rem) 0; }
+  main { position: relative; z-index: 1; padding: clamp(2rem, 6vh, 4rem) var(--side) 0; }
   .who { display: flex; align-items: center; gap: 1.5rem; }
   .who img { width: 5.5rem; height: 5.5rem; border-radius: .5rem; display: block; }
   h1 { font-size: 2.75rem; font-weight: 400; line-height: 1; letter-spacing: -.04em; }
@@ -52,15 +52,36 @@
   .art { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; user-select: none; }
   .art pre { position: absolute; inset: 0; }
   .art pre, .art i { font: 400 14px/16px "DM Mono", ui-monospace, monospace; font-variant-ligatures: none; }
-  .art i { position: absolute; left: 0; top: 0; }
-  .room { flex: 1 0 auto; min-height: 30rem; }
-  .clawd { --s: 4; position: absolute; z-index: 2; left: calc(-12px * var(--s)); bottom: 94px; width: calc(24px * var(--s)); height: calc(18px * var(--s)); padding: 0; border: 0; background: none; cursor: pointer; }
+  .art i { position: absolute; left: 0; top: 0; will-change: transform; }
+  .art .moves { bottom: auto; contain: strict; will-change: transform; }
+  .room { flex: 1 0 auto; min-height: 18rem; position: relative; }
+  .clawd { --s: 4; position: absolute; z-index: 2; left: calc(-12px * var(--s)); bottom: 30px; width: calc(24px * var(--s)); height: calc(18px * var(--s)); padding: 0; border: 0; background: none; cursor: pointer; will-change: transform; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   .clawd canvas { position: absolute; left: calc(-36px * var(--s)); bottom: calc(-9px * var(--s)); width: calc(96px * var(--s)); height: calc(80px * var(--s)); image-rendering: pixelated; pointer-events: none; }
-  .credits { position: relative; z-index: 3; height: 64px; display: flex; align-items: center; padding: 0 clamp(1.25rem, 6vw, 7rem); font-size: .8125rem; color: var(--ink-2); }
+  .credits { position: relative; z-index: 3; height: 64px; display: flex; align-items: center; padding: 0 var(--side); font-size: .8125rem; color: var(--ink-2); }
   .credits a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #a9b8c066; }
   .scene { position: relative; overflow: clip; flex: 1 0 auto; display: flex; flex-direction: column; }
-  @media (min-width: 80rem) { .room { min-height: 18rem; } .panels { max-width: 47vw; } }
-  @media (max-width: 40rem) { .tabs { column-gap: 1.25rem; } .art pre, .art i { font-size: 11px; line-height: 13px; } .room { min-height: 25rem; } .clawd { bottom: 76px; } .credits { height: 52px; } }
+  @media (min-width: 80rem) { .panels { max-width: 47vw; } }
+  /* phones and tablets: who I am and the whole drawing on the first screen, the projects under the ground (scene.js has the same width) */
+  @media (max-width: 79.99rem) {
+    main { display: contents; }
+    main > * { position: relative; z-index: 1; order: 2; margin-left: var(--side); margin-right: var(--side); }
+    .who, .bio, .find { order: 0; }
+    .who { margin-top: clamp(1.5rem, 5vh, 3rem); }
+    .room { order: 1; flex: none; min-height: 0; height: clamp(17rem, 100vh - 27rem, 40rem); height: clamp(17rem, 100svh - 27rem, 40rem); }
+    .credits { order: 3; margin-top: auto; }
+    .panels { padding-bottom: 2.5rem; }
+    .tabs { width: auto; margin-left: 0; margin-right: 0; padding: 0 var(--side); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs button { flex: none; white-space: nowrap; }
+    .tabs button:focus-visible { outline-offset: -2px; }
+    .art { background: linear-gradient(transparent var(--ground, 100%), #1d1715 calc(var(--ground, 100%) + 5rem)); }
+  }
+  @media (max-width: 40rem) {
+    .who { gap: 1.25rem; } .who img { width: 4.5rem; height: 4.5rem; } .bio { margin-top: 1rem; }
+    .room { height: clamp(19rem, 100vh - 21rem, 32rem); height: clamp(19rem, 100svh - 21rem, 32rem); }
+    .tabs { column-gap: 1.25rem; } .tabs button { font-size: 1rem; padding: .625rem 0; }
+    .art pre, .art i { font-size: 11px; line-height: 13px; } .clawd { bottom: 24px; } .credits { height: 52px; }
+  }
 </style>
 </head>
 <body>
@@ -102,13 +123,12 @@ I went to try Arduinos... I saw C++, I left</p>
   </div>
 <!--/links-->
 </main>
-<div class="room"></div>
-<button class="clawd" aria-label="Poke Clawd"><canvas width="96" height="80"></canvas></button>
+<div class="room"><button class="clawd" aria-label="Poke Clawd"><canvas width="96" height="80"></canvas></button></div>
 <footer class="credits"><a href="CREDITS.txt">Clawd 400 by 风花叶, CC BY 4.0, changed</a></footer>
 </div>
 <script>
   const tabs = [...document.querySelectorAll("[role=tab]")];
-  const show = t => tabs.forEach(o => { const on = o === t; o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute("aria-controls")).classList.toggle("on", on); });
+  const show = t => tabs.forEach(o => { const on = o === t; o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute("aria-controls")).classList.toggle("on", on); if (on) o.parentNode.scrollTo({ left: o.offsetLeft - (o.parentNode.clientWidth - o.offsetWidth) / 2, behavior: "smooth" }); window.redraw?.(); });
   tabs.forEach(t => { t.onclick = () => show(t); t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const l = tabs.filter(x => !x.hidden), n = l[(l.indexOf(t) + d + l.length) % l.length]; show(n); n.focus(); }; });
 </script>
 <script src="clawd.js"></script>

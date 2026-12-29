@@ -159,29 +159,33 @@ const LIKES = ['hello', 'moon', 'moon', 'hop', 'love', 'zen', 'nap'];
 
 function start(button) {
   const cv = button.querySelector('canvas'), ctx = cv.getContext('2d'), img = ctx.createImageData(96, 80), still = matchMedia('(prefers-reduced-motion: reduce)');
-  let scale = 4, wide = 300, x = 60, dir = 1, walked = 0, act = null, t = 0, next = 5, turn = 0, pokes = 0, last = 0, run = 0, lastPoke = 0, side = 0, was = '';
+  let scale = 4, wide = 300, x = 60, dir = 1, walked = 0, act = null, t = 0, next = 5, turn = 0, pokes = 0, last = 0, run = 0, lastPoke = 0, side = 0;
+  const f = new Spr(96, 80), was = new Uint32Array(96 * 80);
   const size = () => { scale = innerWidth < 640 ? 3 : 4; wide = document.documentElement.clientWidth / scale; x = clamp(x, 14, wide - 14); button.style.setProperty('--s', scale); };
   const begin = n => { act = n; t = 0; const m = (window.moonAt ?? innerWidth / 2) / scale - x; side = Math.abs(m) < 24 ? 0 : Math.sign(m); };
   function frame(now) {
     requestAnimationFrame(frame);
-    const dt = Math.min(.1, (now - last) / 1000); if (dt < .03) return; last = now;
-    const f = new Spr(96, 80); t += dt;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    f.px.fill(0); t += dt;
     if (still.matches) clawd(f, {});
     else if (act) { DO[act].draw(f, t, side); if (t >= DO[act].dur) { act = null; t = 0; next = 7 + Math.random() * 10; } }
     else if (turn > 0) { turn -= dt; clawd(f, { view: 'front' }); }
     else {
-      const v = run > 0 ? 58 : 15; run -= dt; walked += v * dt; x += v * dt * dir;
+      const v = run > 0 ? 58 : 15; walked += v * dt / (run > 0 ? 2.4 : 1); run -= dt;   // longer steps when he runs, or his legs only flicker
+      x += v * dt * dir;
       walkPose(f, walked, { view: dir > 0 ? 'qr' : 'ql', dx: undefined, ...stride(), eyes: run > 0 ? 'big' : blinkNow(now / 1000) ? 'blink' : 'normal' });
-      if (x > wide - 14 && dir > 0 || x < 14 && dir < 0) { dir = -dir; turn = .16; run = 0; }
+      if (x > wide - 14 && dir > 0 || x < 14 && dir < 0) { dir = -dir; turn = run > 0 ? .07 : .16; }
       else if (t > next && run <= 0 && x > 24 && x < wide - 24) begin(LIKES[fl(Math.random() * LIKES.length)]);
     }
-    const key = f.px.join(); if (key !== was) { was = key; new Uint32Array(img.data.buffer).set(f.px); ctx.putImageData(img, 0, 0); }
-    button.style.transform = `translateX(${Math.round(x) * scale}px)`;
+    if (f.px.some((c, i) => c !== was[i])) { was.set(f.px); new Uint32Array(img.data.buffer).set(f.px); ctx.putImageData(img, 0, 0); }
+    // walking goes by his own big pixels, running glides by the screen's
+    button.style.transform = `translateX(${run > 0 ? Math.round(x * scale * devicePixelRatio) / devicePixelRatio : Math.round(x) * scale}px)`;
   }
   // his legs swing the way he walks: clawd() mirrors them for the left view
   const stride = () => { const p = fl(walked / 2) % 4, a = GAIT[p], b = GAIT[(p + 2) % 4], d = dir; return { dx: [a[0] * d, b[0] * d, a[0] * d, b[0] * d] }; };
   button.addEventListener('click', () => {
     if (still.matches) return; const now = performance.now(); pokes = now - lastPoke > 15000 ? 1 : pokes + 1; lastPoke = now;
+    if (run > 0) { run = 5; pokes = 0; return; }   // a poke while he runs keeps him running
     if (pokes > 5) { pokes = 0; act = null; t = 0; next = 12; run = 5; } else if (act !== 'hop' && act !== 'hello') begin(pokes % 2 ? 'hello' : 'hop');
   });
   addEventListener('resize', size); size(); x = wide * .45; requestAnimationFrame(frame);
